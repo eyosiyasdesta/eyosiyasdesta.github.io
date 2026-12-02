@@ -5,20 +5,26 @@ export const portfolioData = {
     role: "Software Engineering Student & Backend Developer",
     institution: "Adama Science & Technology University (ASTU)",
     location: "Adama, Ethiopia",
-    availability: "Open to remote, hybrid & international roles",
-    email: "eyosiyasdesta@gmail.com",
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
+    // Nahh I am just student who wants to learn and grow, I am not a professional yet
+    availability: "Open to internships, freelance, and collaborative projects.",
+    email: "eyosiyasd475@gmail.com",
+    github: "https://github.com/eyosiyasdesta",
+    linkedin: "https://www.linkedin.com/in/eyosiyas-desta-73b593383/",
+    Instagram: "https://www.instagram.com/eyosi021/",
     heroHeadline: "I build dependable software from the inside out.",
     heroSubhead:
-      "Specialized in backend architectures, Java & Spring Boot, Node.js & Express, high-throughput relational databases, and modern full-stack systems.",
+      "I'm a software engineering student who loves to build reliable and scalable software. I have learned Java, Spring Boot, Node.js, PostgreSQL, Express, React, and Docker. I am not a professional yet, but I am eager to learn and grow. I am currently learning Go to master it as my backend language. Let's build something amazing together!",
     coreStack: [
+      // Look I am just learned Java, Spring Boot, Node.js, PostgreSQL, Express, and Docker. I am not a professional yet. I am just a student who wants to learn and grow. and also learning Go to master as my Backend Language. so where can I experss this ?
+
       "Java",
       "Spring Boot",
       "Node.js",
       "PostgreSQL",
+      "React",
       "Express",
       "Docker",
+      "Go",
     ],
   },
   navigation: [
@@ -66,14 +72,17 @@ export const portfolioData = {
         "React",
         "Docker",
         "REST API",
+        "JWT",
+        "React",
       ],
       overview:
         "Marketto is an end-to-end e-commerce platform architected to solve race conditions during high-volume sales. It combines robust inventory synchronization with a reactive customer storefront.",
       architecture: [
-        "Transactional inventory reservation with optimistic locking to prevent double-selling.",
-        "Role-based access control (RBAC) with stateless JWT authentication and refresh tokens.",
-        "Normalized relational database schema with indexed foreign keys for sub-25ms checkout execution.",
-        "Responsive, modern React front-end with live cart updates and payment simulation.",
+        // this seems to hard to read and understand, maybe we can simplify it a bit
+        "Inventory locking mechanism to prevent overselling during concurrent checkout sessions.",
+        "Transactional order processing ensuring atomicity across payment, stock deduction, and order confirmation.",
+        "RESTful API endpoints for product catalog, cart management, and order history.",
+        "Frontend built with React and Tailwind CSS for responsive design and dynamic user experience.",
       ],
       backendDetails:
         "Spring Boot 3, Spring Data JPA, Hibernate, PostgreSQL, JWT, Liquibase migrations.",
@@ -83,14 +92,16 @@ export const portfolioData = {
       liveUrl: "https://marketto-three.vercel.app/",
     },
     {
-      id: "apple-clone",
+      // it isn't the current apple page it is 2022
+      // it is a clone of the 2022 apple product page
+      id: "apple-page-clone",
       number: "02",
       title: "Apple Page Clone",
       tagline: "Pixel-focused recreation of Apple's product page in React.",
       category: "Frontend & UI",
       tags: ["React", "JavaScript", "CSS", "Responsive Design"],
       overview:
-        "A React clone of an Apple product page, built to practice component structure, layout and responsive design.",
+        "A pixel-perfect recreation of Apple's 2022 product page, showcasing modern web development techniques.",
       architecture: [
         "Page split into reusable React components (navbar, hero, product sections, footer).",
         "Responsive layout that adapts across mobile, tablet and desktop.",
@@ -116,12 +127,12 @@ export const portfolioData = {
         "REST",
       ],
       overview:
-        "A multi-tenant library platform providing automated lending limits, fine calculations, barcode scanning integration, and member lifecycle management.",
+        // make it simple and easy to understand and make it shorter
+        "A comprehensive library management system enabling secure cataloging, borrowing, and user management for academic institutions.",
       architecture: [
-        "Hierarchical permissions matrix separating Students, Faculty, Librarians, and System Administrators.",
-        "Automated overdue penalty scheduler executing nightly background batch jobs.",
-        "Full-text search queries using PostgreSQL TsVector for instantaneous catalog discovery.",
-        "Comprehensive audit logging recording every loan, return, and catalog modification.",
+        "Role-based access control (RBAC) for librarians, students, and administrators.",
+        "RESTful API endpoints for book catalog, borrowing, and user management.",
+        "Audit logging for all critical operations to ensure accountability.",
       ],
       backendDetails:
         "Java 21, Spring Boot, Spring Security, Spring Batch, PostgreSQL, Docker.",
@@ -141,10 +152,10 @@ export const portfolioData = {
       overview:
         "A robust desktop reservation application designed to handle high-frequency bookings across multi-theater / conference facilities without conflicting seat reservations.",
       architecture: [
-        "Pessimistic row-level locking during seat selection to eliminate double-booking in concurrent sessions.",
-        "Direct JDBC implementation with explicit transaction boundaries (commit/rollback) for high throughput.",
-        "Custom event-driven UI built on Java Swing with dynamic seat availability heatmaps.",
-        "Relational database indexing on slot timestamps and booking statuses.",
+        // make it undestandable and simple and easy to read
+        "Thread-safe booking engine using synchronized methods and connection pooling.",
+        "Optimistic locking with versioning to prevent lost updates during concurrent reservations.",
+        "Responsive Java Swing UI with real-time seat availability updates.",
       ],
       backendDetails:
         "Pure Java SE, JDBC API, PostgreSQL database server, HikariCP.",
