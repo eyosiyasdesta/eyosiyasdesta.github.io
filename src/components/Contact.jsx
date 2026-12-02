@@ -1,8 +1,39 @@
-import React from 'react';
-import { Mail } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Mail, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 export default function Contact({ personal }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personal.email)}`;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = personal.email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <section id="contact" className="contact-section page-width section-reveal">
       <div className="section-label">
@@ -19,10 +50,21 @@ export default function Contact({ personal }) {
         <div className="contact-actions">
           <a
             className="button button-primary"
-            href={`mailto:${personal.email}`}
+            href={gmailComposeUrl}
+            target="_blank"
+            rel="noreferrer"
           >
             <Mail size={16} /> Email me
           </a>
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={handleCopyEmail}
+            aria-label={`Copy email address ${personal.email}`}
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? 'Copied' : 'Copy email'}
+          </button>
           <a
             className="social-link"
             href={personal.github}

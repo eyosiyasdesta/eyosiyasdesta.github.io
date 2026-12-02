@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import Logo from './Logo';
@@ -12,7 +12,9 @@ export default function Navbar({ navLinks }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState(getInitialTheme);
+  const headerRef = useRef(null);
 
   const applyTheme = (nextTheme) => {
     const root = document.documentElement;
@@ -97,11 +99,14 @@ export default function Navbar({ navLinks }) {
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0);
       if (window.scrollY < 120) {
         setActiveSection('home');
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // IntersectionObserver to accurately track active section
@@ -138,8 +143,30 @@ export default function Navbar({ navLinks }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [isOpen]);
+
   return (
-    <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
       <div className="site-header-inner page-width">
         <Logo />
 
@@ -180,6 +207,7 @@ export default function Navbar({ navLinks }) {
             className="menu-button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -209,6 +237,12 @@ export default function Navbar({ navLinks }) {
           })}
         </div>
       )}
+
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
     </header>
   );
 }

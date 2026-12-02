@@ -59,14 +59,26 @@ export default function Projects({ projects }) {
             </div>
 
             <div className="project-links">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                GitHub <ArrowUpRight size={14} />
-              </a>
+              <div className="project-ext-links">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  GitHub <ArrowUpRight size={14} />
+                </a>
+                {project.liveUrl && project.liveUrl !== '#contact' && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Live demo <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
               <span className="project-view-link">
                 View description <ArrowUpRight size={14} />
               </span>
